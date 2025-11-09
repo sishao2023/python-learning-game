@@ -1,0 +1,250 @@
+/* 整体样式 */
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: 'Arial', sans-serif;
+    background: #f0f0f0;
+}
+
+.game-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #2c3e50;
+    margin: 0;
+    padding: 20px 0;
+}
+
+.subtitle {
+    color: #7f8c8d;
+    font-size: 1.2em;
+}
+
+/* 关卡样式 */
+.levels {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.level {
+    background: #ecf0f1;
+    border-radius: 8px;
+    padding: 20px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.level:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.level h2 {
+    color: #2c3e50;
+    margin: 0 0 10px 0;
+}
+
+.level p {
+    color: #7f8c8d;
+    margin: 0;
+}
+
+/* 游戏区域样式 */
+.game-area {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* 代码编辑器样式 */
+.code-editor {
+    background: #282c34;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.input-area {
+    margin: 10px 0;
+    display: flex;
+    gap: 10px;
+}
+
+.input-field {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #61afef;
+    border-radius: 4px;
+    background: #2c313a;
+    color: #ffffff;
+}
+
+.input-button {
+    padding: 8px 16px;
+    background: #61afef;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.input-button:hover {
+    background: #528bbc;
+}
+
+.editor-header {
+    background: #21252b;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.editor-header button {
+    background: #61afef;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.editor-header button:hover {
+    background: #528bbc;
+}
+
+textarea {
+    width: 100%;
+    height: 300px;
+    padding: 15px;
+    font-family: monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    background: #282c34;
+    color: #abb2bf;
+    border: none;
+    resize: none;
+}
+
+/* 输出区域样式 */
+.output {
+    background: #1e1e1e;
+    color: #ffffff;
+    padding: 15px;
+    border-radius: 8px;
+    font-family: monospace;
+    min-height: 200px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+/* 游戏元素样式 */
+#beans-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    min-height: 100px;
+}
+
+.bean {
+    width: 20px;
+    height: 20px;
+    background: #f1c40f;
+    border-radius: 50%;
+    transition: transform 0.3s;
+}
+
+.maze-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    padding: 20px;
+    background: #2c3e50;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.maze-cell {
+    width: 50px;
+    height: 50px;
+    background: #34495e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.direction-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.direction-buttons button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background: #3498db;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.direction-buttons button:hover {
+    background: #2980b9;
+}
+
+#player {
+    width: 30px;
+    height: 30px;
+    background: #27ae60;
+    border-radius: 50%;
+    position: absolute;
+    transition: all 0.3s ease;
+}
+
+/* 工具类 */
+.hidden {
+    display: none;
+}
+
+.success {
+    color: #27ae60;
+}
+
+.error {
+    color: #e74c3c;
+}
+
+/* 动画效果 */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.pulse {
+    animation: pulse 1s infinite;
+}

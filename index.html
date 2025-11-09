@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python 循环小英雄大冒险</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Arial', sans-serif;
+            background: #f0f0f0;
+        }
+        .game-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .level {
+            background: #ecf0f1;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .code-editor {
+            margin: 20px 0;
+        }
+        textarea {
+            width: 100%;
+            height: 150px;
+            font-family: monospace;
+            padding: 10px;
+            background: #282c34;
+            color: #abb2bf;
+            border: none;
+            border-radius: 4px;
+        }
+        .run-button {
+            background: #61afef;
+            border: none;
+            padding: 10px 20px;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        .run-button:hover {
+            background: #528bbc;
+        }
+        .output {
+            background: #1e1e1e;
+            color: #fff;
+            padding: 10px;
+            border-radius: 4px;
+            min-height: 100px;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+        .game-area {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+        .bean {
+            width: 20px;
+            height: 20px;
+            background: #f1c40f;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>Python 循环小英雄大冒险</h1>
+        
+        <!-- 第一关：吃豆子 -->
+        <div class="level" id="level1">
+            <h2>第一关：吃豆子</h2>
+            <p>使用 while 循环吃掉所有豆子</p>
+            <div class="game-area">
+                <div id="beans-container"></div>
+            </div>
+            <div class="code-editor">
+                <textarea id="code1">
+# 创建一个叫"豆子数量"的变量
+bean_count = 5
+
+# 当豆子数量大于0时，继续执行
+while bean_count > 0:
+    print("吃掉一颗豆子！")
+    bean_count = bean_count - 1
+    print("还剩", bean_count, "颗豆子")</textarea>
+                <div style="display:flex;gap:10px;align-items:center;margin-top:8px;">
+                    <button class="run-button" onclick="runCode(1)">运行代码</button>
+                    <button class="run-button" id="step1-btn" onclick="stepBeans()">逐步执行</button>
+                    <button class="run-button" id="auto1-btn" onclick="toggleAutoBeans()">自动执行</button>
+                    <label style="margin-left:8px;color:#333;">速度</label>
+                    <input id="auto1-speed" type="range" min="100" max="1000" value="400">
+                </div>
+            </div>
+            <div class="output" id="output1"></div>
+        </div>
+
+        <!-- 第二关：魔法森林 -->
+        <div class="level" id="level2">
+            <h2>第二关：魔法森林</h2>
+            <p>使用 while 循环寻找出口</p>
+            <div class="game-area">
+                <div class="maze-grid"></div>
+                <div class="direction-buttons">
+                    <button onclick="movePlayer('前')">前</button>
+                    <button onclick="movePlayer('左')">左</button>
+                    <button onclick="movePlayer('右')">右</button>
+                </div>
+            </div>
+            <div class="code-editor">
+                <textarea id="code2">
+# 设置一个变量记录是否找到出口
+found_exit = False
+
+# 当没有找到出口时，继续寻找
+while not found_exit:
+    direction = input("往哪个方向走？(前/左/右): ")
+    if direction == "前":
+        print("找到出口了！")
+        found_exit = True
+    else:
+        print("这个方向不对，继续找找看...")
+        </textarea>
+                <div style="display:flex;gap:10px;align-items:center;margin-top:8px;">
+                    <button class="run-button" onclick="runCode(2)">运行代码</button>
+                    <button class="run-button" onclick="injectDirectionButtons()">显示方向按钮</button>
+                </div>
+            </div>
+            <div class="output" id="output2"></div>
+        </div>
+
+        <!-- 第三关：无限循环陷阱 -->
+        <div class="level" id="level3">
+            <h2>第三关：无限循环陷阱</h2>
+            <p>找出并修复代码中的无限循环</p>
+            <div class="code-editor">
+                <textarea id="code3">
+# 这段代码有问题，会形成无限循环
+number = 1
+while number < 5:
+    print("当前数字是:", number)
+    # 找出缺少了什么？
+    # 提示：number 需要改变才能最终大于等于 5</textarea>
+                <div style="display:flex;gap:10px;align-items:center;margin-top:8px;">
+                    <button class="run-button" onclick="runCode(3)">运行代码</button>
+                    <button class="run-button" id="stop-trap-btn" onclick="stopTrapExecution()">停止执行</button>
+                    <label style="margin-left:8px;color:#333;">安全上限</label>
+                    <input id="trap-safety" type="number" value="200" min="10" style="width:80px;margin-left:6px;">
+                </div>
+            </div>
+            <div class="output" id="output3"></div>
+        </div>
+    </div>
+
+    <script src="js/maze.js"></script>
+    <script>
+        // 游戏状态
+        let gameState = {
+            currentLevel: 1,
+            isRunning: false
+        };
+
+        // 更稳健的 Python 模拟器（包含简单的缩进->大括号转换）
+        class PythonSimulator {
+            constructor() {
+                this.variables = {};
+                this.output = '';
+            }
+
+            print(...args) {
+                this.output += args.join(' ') + '\n';
+                this.updateOutput();
+            }
+
+            async input(prompt) {
+                this.print(prompt);
+                return new Promise((resolve) => {
+                    const inputDiv = document.createElement('div');
+                    const input = document.createElement('input');
+                    const button = document.createElement('button');
+                    
+                    input.type = 'text';
+                    input.style.margin = '5px';
+                    button.textContent = '确定';
+                    button.style.margin = '5px';
+                    
+                    const handleInput = () => {
+                        const value = input.value;
+                        this.print('> ' + value);
+                        inputDiv.remove();
+                        resolve(value);
+                    };
+
+                    button.onclick = handleInput;
+                    input.onkeypress = (e) => {
+                        if (e.key === 'Enter') handleInput();
+                    };
+
+                    inputDiv.appendChild(input);
+                    inputDiv.appendChild(button);
+                    document.querySelector(`#output${gameState.currentLevel}`).appendChild(inputDiv);
+                    input.focus();
+                });
+            }
+
+            updateOutput() {
+                const outputEl = document.querySelector(`#output${gameState.currentLevel}`);
+                if (outputEl) {
+                    outputEl.textContent = this.output;
+                    outputEl.scrollTop = outputEl.scrollHeight;
+                }
+            }
+
+            // 把简单的 Python 代码转换为可执行的 JS 代码（支持 while/if/elif/else 与缩进）
+            translatePython(pythonCode) {
+                const lines = pythonCode.replace(/\r\n/g,'\n').split('\n');
+                const jsLines = [];
+                const indentStack = [0];
+
+                function toJSCondition(cond) {
+                    return cond.replace(/\band\b/g, '&&').replace(/\bor\b/g, '||').replace(/\bnot\b/g, '!').replace(/\bTrue\b/g, 'true').replace(/\bFalse\b/g, 'false');
+                }
+
+                for (let raw of lines) {
+                    // 保留原始缩进为 4 空格单位
+                    const line = raw.replace(/\t/g, '    ');
+                    const trimmed = line.trim();
+                    if (!trimmed || trimmed.startsWith('#')) continue;
+
+                    const indent = line.search(/\S|$/);
+
+                    // 处理缩进减少：关闭块
+                    while (indent < indentStack[indentStack.length-1]) {
+                        jsLines.push('}');
+                        indentStack.pop();
+                    }
+
+                    // 块语句处理
+                    if (/^while\s+.*:$/.test(trimmed)) {
+                        let cond = trimmed.replace(/^while\s+(.*):$/, '$1');
+                        cond = toJSCondition(cond);
+                        // 在 while 里也检查全局停止请求与安全计数
+                        jsLines.push('while (' + cond + ' && !window.__stopRequested) {');
+                        jsLines.push('if (typeof window.__safetyCount === "undefined") window.__safetyCount = 0;');
+                        jsLines.push('window.__safetyCount++; if (window.__safetyCount > (window.__safetyLimit || 10000)) { throw new Error("达到安全上限，循环已停止"); }');
+                        indentStack.push(indent + 4);
+                        continue;
+                    }
+                    if (/^if\s+.*:$/.test(trimmed)) {
+                        let cond = trimmed.replace(/^if\s+(.*):$/, '$1');
+                        cond = toJSCondition(cond);
+                        jsLines.push('if (' + cond + ') {');
+                        indentStack.push(indent + 4);
+                        continue;
+                    }
+                    if (/^elif\s+.*:$/.test(trimmed)) {
+                        let cond = trimmed.replace(/^elif\s+(.*):$/, '$1');
+                        cond = toJSCondition(cond);
+                        // 由于上面的缩进关闭逻辑已经生成了一个 '}'，此处直接打开 else if
+                        jsLines.push('else if (' + cond + ') {');
+                        indentStack.push(indent + 4);
+                        continue;
+                    }
+                    if (/^else:$/.test(trimmed)) {
+                        // 同样，直接打开 else 块（不要重复插入 '}'）
+                        jsLines.push('else {');
+                        indentStack.push(indent + 4);
+                        continue;
+                    }
+
+                    // 普通语句：替换 print/input/True/False
+                    let stmt = trimmed
+                        .replace(/print\(/g, 'this.print(')
+                        .replace(/input\(/g, 'await this.input(')
+                        .replace(/\bTrue\b/g, 'true')
+                        .replace(/\bFalse\b/g, 'false');
+
+                    jsLines.push(stmt);
+                }
+
+                // 关闭剩余块
+                while (indentStack.length > 1) {
+                    jsLines.push('}');
+                    indentStack.pop();
+                }
+
+                return jsLines.join('\n');
+            }
+
+            async runCode(code) {
+                this.output = '';
+                this.variables = {};
+
+                try {
+                    const jsCode = this.translatePython(code);
+                    // 调试信息（可在控制台查看）
+                    console.log('Translated JS:\n', jsCode);
+
+                    const runFunction = new Function('return async function() {\n' + jsCode + '\n}')();
+                    await runFunction.call(this);
+                } catch (error) {
+                    this.print('错误：' + error.message);
+                    console.error(error);
+                }
+            }
+        }
+
+        // 运行代码的主函数
+        let currentSimulator = null; // 保存当前正在运行的模拟器，供交互按钮使用
+
+        async function runCode(level) {
+            if (gameState.isRunning) {
+                console.log('代码正在运行中...');
+                return;
+            }
+
+            gameState.currentLevel = level;
+            const codeElement = document.querySelector(`#code${level}`);
+            const outputElement = document.querySelector(`#output${level}`);
+            
+            if (!codeElement || !outputElement) {
+                console.error('找不到必要的元素');
+                return;
+            }
+
+            try {
+                gameState.isRunning = true;
+                outputElement.textContent = ''; // 清空输出
+                const simulator = new PythonSimulator();
+                currentSimulator = simulator;
+
+                // 如果是第三关，设置安全上限和停止标志
+                if (level === 3) {
+                    window.__stopRequested = false;
+                    const safety = parseInt(document.querySelector('#trap-safety').value) || 200;
+                    window.__safetyLimit = safety;
+                    window.__safetyCount = 0;
+                }
+
+                await simulator.runCode(codeElement.value);
+                currentSimulator = null;
+            } catch (error) {
+                console.error('运行错误:', error);
+            } finally {
+                gameState.isRunning = false;
+            }
+        }
+
+        // 初始化豆子显示
+        function initBeansDisplay() {
+            const container = document.querySelector('#beans-container');
+            if (container) {
+                container.innerHTML = '';
+                for (let i = 0; i < 5; i++) {
+                    const bean = document.createElement('div');
+                    bean.className = 'bean';
+                    container.appendChild(bean);
+                }
+            }
+        }
+
+        // 第一关：逐步与自动执行支持
+        let beanSim = {
+            count: 0,
+            intervalId: null
+        };
+
+        function parseBeanCountFromCode() {
+            const code = document.querySelector('#code1').value;
+            const m = code.match(/bean_count\s*=\s*(\d+)/);
+            return m ? parseInt(m[1], 10) : 5;
+        }
+
+        function updateBeansVisual(count) {
+            const container = document.querySelector('#beans-container');
+            if (!container) return;
+            container.innerHTML = '';
+            for (let i = 0; i < count; i++) {
+                const bean = document.createElement('div');
+                bean.className = 'bean';
+                container.appendChild(bean);
+            }
+        }
+
+        function stepBeans() {
+            if (gameState.isRunning) return;
+            if (beanSim.count === 0) beanSim.count = parseBeanCountFromCode();
+            if (beanSim.count > 0) {
+                beanSim.count -= 1;
+                const out = document.querySelector('#output1');
+                out.textContent += '小英雄吃掉了一颗豆子！\n现在还剩 ' + beanSim.count + ' 颗豆子。\n';
+                updateBeansVisual(beanSim.count);
+                if (beanSim.count === 0) out.textContent += '豆子全部吃完啦！冒险开始！\n';
+            }
+        }
+
+        function toggleAutoBeans() {
+            const btn = document.querySelector('#auto1-btn');
+            if (beanSim.intervalId) {
+                clearInterval(beanSim.intervalId);
+                beanSim.intervalId = null;
+                btn.textContent = '自动执行';
+                return;
+            }
+            if (beanSim.count === 0) beanSim.count = parseBeanCountFromCode();
+            const speed = parseInt(document.querySelector('#auto1-speed').value) || 400;
+            beanSim.intervalId = setInterval(() => {
+                stepBeans();
+                if (beanSim.count <= 0) {
+                    clearInterval(beanSim.intervalId);
+                    beanSim.intervalId = null;
+                    btn.textContent = '自动执行';
+                }
+            }, speed);
+            btn.textContent = '停止自动';
+        }
+
+        // 第二关：注入方向按钮，点击会把值填入模拟器的 input 输入框（如果存在）
+        function injectDirectionButtons() {
+            const out = document.querySelector('#output2');
+            if (!out) return;
+            // 如果按钮已存在则不重复添加
+            if (document.querySelector('#dir-buttons')) return;
+            const wrap = document.createElement('div');
+            wrap.id = 'dir-buttons';
+            wrap.style.display = 'flex';
+            wrap.style.gap = '10px';
+            ['前', '左', '右'].forEach(dir => {
+                const b = document.createElement('button');
+                b.className = 'run-button';
+                b.textContent = dir;
+                b.onclick = () => {
+                    // 找到输出中的 input 并填值
+                    const input = out.querySelector('input');
+                    const okBtn = out.querySelector('button');
+                    if (input && okBtn) {
+                        input.value = dir;
+                        okBtn.click();
+                    } else {
+                        // 如果没有 input，直接打印反馈
+                        out.textContent += '你选择了：' + dir + '\n';
+                    }
+                };
+                wrap.appendChild(b);
+            });
+            out.appendChild(wrap);
+        }
+
+        // 第三关：允许外部请求停止运行（设置全局标志）
+        function stopTrapExecution() {
+            window.__stopRequested = true;
+            const out = document.querySelector('#output3');
+            if (out) out.textContent += '已请求停止执行（教师或学生已触发）。\n';
+        }
+
+        // 页面加载完成后初始化
+        window.onload = function() {
+            initBeansDisplay();
+        };
+    </script>
+</body>
+</html>
